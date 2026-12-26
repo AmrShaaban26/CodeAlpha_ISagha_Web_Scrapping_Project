@@ -1,11 +1,10 @@
-# 🏆 iSagha Egyptian Gold Prices Scraper & BI Pipeline
+# 🏆 iSagha Egyptian Gold Prices Scraper & SQL ETL Pipeline
 
 ![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)
 ![SQL Server](https://img.shields.io/badge/SQL_Server-CC2927?style=for-the-badge&logo=microsoftsqlserver&logoColor=white)
-![Power BI](https://img.shields.io/badge/Power_BI-F2C811?style=for-the-badge&logo=powerbi&logoColor=black)
 ![Tkinter](https://img.shields.io/badge/Desktop_GUI-Tkinter-2C3E50?style=for-the-badge)
 
-An end-to-end automated ETL pipeline and desktop application that extracts real-time Egyptian gold prices from **iSagha**, stores historical time-series records in both **UTF-8 CSV** and a **self-provisioning Microsoft SQL Server database**, and powers a 3-page **Power BI** financial analytics dashboard.
+An end-to-end automated ETL pipeline and desktop application that extracts real-time Egyptian gold prices from **iSagha** and stores historical time-series records in both **UTF-8 CSV** and a **self-provisioning Microsoft SQL Server database**.
 
 ---
 
@@ -24,13 +23,6 @@ An end-to-end automated ETL pipeline and desktop application that extracts real-
            |   gold_prices.csv     | ------------------------------------------------------> |   SQL Server (MSSQL)  |
            |  (Local Backup/Excel) |                                                         |  DB: GoldPrices       |
            +-----------------------+                                                         |  View: vw_GoldPrices  |
-                                                                                             +-----------+-----------+
-                                                                                                         |
-                                                                                                         | 4. Power Query (M) Unpivot
-                                                                                                         v
-                                                                                             +-----------------------+
-                                                                                             |   Power BI Dashboard  |
-                                                                                             | Daily | Monthly | Year|
                                                                                              +-----------------------+
 ```
 
@@ -47,11 +39,6 @@ An end-to-end automated ETL pipeline and desktop application that extracts real-
 * **Automatic Environment Bootstrap:** Detects and switches into the project's virtual environment (`venv`) automatically and installs missing dependencies (`beautifulsoup4`, `requests`, `pyodbc`) on first run.
 * **Self-Provisioning Database:** Automatically locates `localhost` or `localhost\SQLEXPRESS`, grants Windows folder permissions (`icacls`) to the SQL Server service account, and creates the `GoldPrices` database, `dbo.PricesHistory` table, and `dbo.vw_GoldPrices` view.
 * **Stale Database & Chronological Sync:** Automatically detects unreachable database files if the project folder moves, backfills historical CSV records preceding the earliest database timestamp, and enforces ascending chronological storage via a Clustered Index (`IX_PricesHistory_DateTime`).
-
-### 3. Multi-Timeframe Power BI Analytics
-* **Star Schema Transformation:** Power Query (M) unpivots the 10 wide Arabic buy/sell columns (`عيار 14` through `عيار 24`) into a normalized fact table paired with a custom `DimDate` calendar table.
-* **Custom DAX Measures:** Tracks Live Sell (`بيع`) and Buy (`شراء`) rates, Dealer Spread (EGP), Intraday High/Low/Average, and Month-over-Month / Year-over-Year percentage changes.
-* **3-Page Report Design:** Dedicated **Daily Intraday**, **Monthly Volatility**, and **Yearly Purity Comparison** views styled with a custom Navy (`#1A2E6D`) & Metallic Gold (`#F2A900`) theme.
 
 ---
 
@@ -72,7 +59,6 @@ An end-to-end automated ETL pipeline and desktop application that extracts real-
 ### Prerequisites
 * **Python 3.10+**
 * **Microsoft SQL Server** (Standard or Express) + **ODBC Driver 17 for SQL Server**
-* **Power BI Desktop** *(optional, for opening the analytics dashboard)*
 
 ### Running from Source
 1. Clone the repository:
@@ -99,7 +85,6 @@ python -m PyInstaller --onefile --windowed --hidden-import=pyodbc --name "GoldPr
 ```text
 CodeAlpha_ISagha_Web_Scrapping_Project/
 ├── main.py               # Main GUI application, web scraper, and SQL Server ETL logic
-├── gold_theme.json       # Custom Navy & Gold Power BI JSON theme
 ├── requirements.txt      # Python dependencies
 ├── .gitignore            # Excludes venv, build artifacts, and local database files
 ├── README.md             # Project documentation
