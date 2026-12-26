@@ -1,0 +1,25 @@
+# Created by venv; see https://docs.python.org/3/library/venv.html
+# Virtual Environment Folders
+Include/
+Lib/
+Scripts/
+share/
+pyvenv.cfg
+venv/
+.venv/
+
+# PyInstaller Build & Executable Artifacts
+build/
+dist/
+*.spec
+*.exe
+
+# Python Cache
+__pycache__/
+*.py[cod]
+
+# Local Database & Raw HTML Cache
+data/
+*.mdf
+*.ldf
+isagha.json
