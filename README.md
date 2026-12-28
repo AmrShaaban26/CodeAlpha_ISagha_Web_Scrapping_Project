@@ -63,7 +63,7 @@ An end-to-end automated ETL pipeline and desktop application that extracts real-
 ### Running from Source
 1. Clone the repository:
    ```bash
-   git clone https://github.com/<your-username>/CodeAlpha_ISagha_Web_Scrapping_Project.git
+   git clone https://github.com/AmrShaaban26/CodeAlpha_ISagha_Web_Scrapping_Project.git
    cd CodeAlpha_ISagha_Web_Scrapping_Project
    ```
 2. Run the application (the script automatically handles `venv` activation and package installation):
